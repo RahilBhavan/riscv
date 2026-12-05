@@ -20,6 +20,14 @@ jobs:
         run: make all
       - name: Committed test evidence matches a fresh run
         run: git diff --exit-code -- reports/verification.json reports/verification-extended.json reports/raw/regression.log reports/raw/regression-extended.log
+      # One PPA ledger row for this commit from the logs `make timing` just wrote (seed 1). CI only reads and uploads it;
+      # it never commits to the branch. See "FPGA cost ledger" in the README for how a row reaches reports/ppa-history.jsonl.
+      - name: PPA ledger row
+        run: |
+          tools_image=rv32-tools:$(sha256sum Dockerfile | cut -c1-12)
+          docker run --rm "$tools_image" nextpnr-ice40 --version > build/nextpnr-version.txt 2>&1
+          python3 scripts/ppa_row.py --commit "$GITHUB_SHA" --seed 1 --append build/ppa-row.jsonl
+          python3 tests/test_ppa_row.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -34,6 +42,7 @@ jobs:
             build/regression.log
             build/synthesis.log
             build/nextpnr.log
+            build/ppa-row.jsonl
             build/timing.json
             build/merged.dat
             build/learning-series/

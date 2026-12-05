@@ -1,0 +1,45 @@
+3.47. Printing statistics.
+
+=== timing_top ===
+
+   Number of wires:               2106
+   Number of wire bits:          10571
+   Number of public wires:        2106
+   Number of public wire bits:   10571
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6131
+     SB_CARRY                      427
+     SB_DFF                         64
+     SB_DFFESR                    1218
+     SB_DFFSR                      410
+     SB_LUT4                      4012
+
+3.48. Executing CHECK pass (checking for obvious problems).
+Checking module timing_top...
+Found and reported 0 problems.
+
+3.49. Executing JSON backend.
+
+4. Printing statistics.
+
+=== timing_top ===
+
+   Number of wires:               2106
+   Number of wire bits:          10571
+   Number of public wires:        2106
+   Number of public wire bits:   10571
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6131
+     SB_CARRY                      427
+     SB_DFF                         64
+     SB_DFFESR                    1218
+     SB_DFFSR                      410
+     SB_LUT4                      4012
+
+End of script. Logfile hash: 2e8699e4f4, CPU: user 5.35s system 0.06s, MEM: 102.23 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 27% 1x abc (2 sec), 18% 40x opt_expr (1 sec), ...

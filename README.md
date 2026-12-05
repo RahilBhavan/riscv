@@ -69,6 +69,21 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work rv32-formal 
 
 `make all` runs everything, then builds the textbooks, visual lab, interactive figures and `output/riscv-project.zip`. It also needs Node.js 22 or newer, Chromium and Poppler on the host. See [`docs/BUILD_ALL.md`](docs/BUILD_ALL.md), then open [`output/START-HERE.html`](output/START-HERE.html).
 
+## FPGA cost ledger
+
+`reports/ppa-history.jsonl` holds one JSON row per measured commit: LUT4s (Yosys `SB_LUT4`), logic cells (nextpnr `ICESTORM_LC`, of 7,680), flip-flops, block RAM, post-route Fmax, nextpnr seed and Yosys and nextpnr versions. The device and flow are those of `make timing`: iCE40 HX8K CT256, the `timing_top` shell (core plus registered I/O, no memories), 12 MHz target. `scripts/ppa_row.py` parses `build/synthesis.log` and `build/nextpnr.log`; CI prints a row for its commit and uploads it as `build/ppa-row.jsonl` in the `complete-riscv-project` artifact, and does not commit to the branch. To record it, append that row to the ledger in the PR.
+
+LUT and flip-flop counts are deterministic. Fmax is not: it moves with the nextpnr seed, by about 5 to 7% across seeds 1 to 3, which is larger than most commit-to-commit changes. Rows are seed 1 unless the `seed` field says otherwise, so compare medians over several seeds before reading a small Fmax change as real. Rows are keyed by commit, `variant` (`default` or `DOT4=0|1`, set with `chparam`) and seed. The initial 20 rows are the 20 latest commits at the time (only six of them change `rtl/`).
+
+To rerun one commit (seed 1 reproduces its row byte for byte; use `"1 2 3"` for three seeds and `"0 1"` for the DOT4 variants):
+
+```sh
+docker build -t rv32-tools .
+scripts/ppa_backfill.sh ~/ppa-worktrees rv32-tools "1" "" <commit>
+```
+
+The script makes one git worktree per commit under that directory, runs `scripts/ppa_run.sh` in the tools image and appends or replaces the row in the ledger.
+
 ## Repository layout
 
 - `rtl/`: the core, the timing shells and the board top.
