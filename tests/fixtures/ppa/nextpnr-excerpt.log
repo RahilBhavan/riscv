@@ -1,0 +1,29 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:     3808 LCs used as LUT4 only
+Info:      204 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:     1488 LCs used as DFF only
+Info: Packing carries..
+Info:       94 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:       63 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:  5539/ 7680    72%
+Info: 	        ICESTORM_RAM:     0/   32     0%
+Info: 	               SB_IO:    98/  256    38%
+Info: 	               SB_GB:     8/    8   100%
+Info: 	        ICESTORM_PLL:     0/    2     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 5116 cells, random placement wirelen = 155298.
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 32.54 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 37.03 MHz (PASS at 12.00 MHz)
